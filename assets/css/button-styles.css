@@ -1,0 +1,149 @@
+/**
+ * WhoKnew Signal™ — Button Styles
+ * Matches WhoKnew Shield design system exactly.
+ */
+
+/* ========================================
+	Primary Buttons
+	======================================== */
+.wkspn-settings .button-primary,
+.wkspn-settings input[type="submit"].button-primary,
+.wkspn-settings button.button-primary {
+	background: linear-gradient(to right, #3b82f6, #2563eb) !important;
+	border: none !important;
+	padding: 12px 32px !important;
+	font-size: 15px !important;
+	font-weight: 600 !important;
+	color: #ffffff !important;
+	border-radius: 8px !important;
+	box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3) !important;
+	cursor: pointer !important;
+	text-decoration: none !important;
+	display: inline-block !important;
+	transition: all 0.2s ease !important;
+	text-shadow: none !important;
+	line-height: normal !important;
+}
+
+.wkspn-settings .button-primary:hover,
+.wkspn-settings input[type="submit"].button-primary:hover,
+.wkspn-settings button.button-primary:hover {
+	background: linear-gradient(to right, #2563eb, #1e40af) !important;
+	box-shadow: 0 6px 16px rgba(59, 130, 246, 0.4) !important;
+	transform: translateY(-2px) !important;
+	color: #ffffff !important;
+}
+
+.wkspn-settings .button-primary:active,
+.wkspn-settings input[type="submit"].button-primary:active,
+.wkspn-settings button.button-primary:active {
+	transform: translateY(0) !important;
+	box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3) !important;
+}
+
+/* ========================================
+	Secondary Buttons
+	======================================== */
+.wkspn-settings .button-secondary,
+.wkspn-settings button.button-secondary {
+	background: #f3f4f6 !important;
+	border: 1px solid #d1d5db !important;
+	padding: 12px 24px !important;
+	font-size: 14px !important;
+	font-weight: 600 !important;
+	color: #374151 !important;
+	border-radius: 8px !important;
+	box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05) !important;
+	cursor: pointer !important;
+	text-decoration: none !important;
+	display: inline-block !important;
+	transition: all 0.2s ease !important;
+	text-shadow: none !important;
+	line-height: normal !important;
+}
+
+.wkspn-settings .button-secondary:hover,
+.wkspn-settings button.button-secondary:hover {
+	background: #e5e7eb !important;
+	border-color: #9ca3af !important;
+	box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1) !important;
+	transform: translateY(-1px) !important;
+	color: #374151 !important;
+}
+
+/* ========================================
+	Large / Hero Buttons
+	======================================== */
+.wkspn-settings .button-primary.button-large,
+.wkspn-settings .button-primary.button-hero {
+	padding: 14px 36px !important;
+	font-size: 16px !important;
+	font-weight: 700 !important;
+}
+
+/* ========================================
+	Danger Buttons
+	======================================== */
+.wkspn-settings .button-danger,
+.wkspn-settings button.button-danger {
+	background: linear-gradient(to right, #ef4444, #dc2626) !important;
+	border: none !important;
+	color: #ffffff !important;
+	box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3) !important;
+}
+
+.wkspn-settings .button-danger:hover,
+.wkspn-settings button.button-danger:hover {
+	background: linear-gradient(to right, #dc2626, #b91c1c) !important;
+	box-shadow: 0 6px 16px rgba(239, 68, 68, 0.4) !important;
+}
+
+/* ========================================
+	Loading State
+	======================================== */
+.wkspn-btn-loading {
+	pointer-events: none !important;
+	opacity: 0.7 !important;
+	position: relative !important;
+}
+
+.wkspn-btn-loading::after {
+	content: '' !important;
+	position: absolute !important;
+	top: 50% !important;
+	right: 12px !important;
+	width: 16px !important;
+	height: 16px !important;
+	margin-top: -8px !important;
+	border: 2px solid rgba(255, 255, 255, 0.3) !important;
+	border-top-color: #ffffff !important;
+	border-radius: 50% !important;
+	animation: wkspn-spin 0.6s linear infinite !important;
+}
+
+@keyframes wkspn-spin {
+	to { transform: rotate(360deg); }
+}
+
+/* ========================================
+	Disabled State
+	======================================== */
+.wkspn-settings .button:disabled,
+.wkspn-settings .button[disabled],
+.wkspn-settings button:disabled,
+.wkspn-settings button[disabled] {
+	opacity: 0.5 !important;
+	cursor: not-allowed !important;
+	pointer-events: none !important;
+}
+
+/* ========================================
+	Responsive
+	======================================== */
+@media screen and (max-width: 768px) {
+	.wkspn-settings .button-primary,
+	.wkspn-settings .button-secondary {
+		padding: 12px 20px !important;
+		font-size: 14px !important;
+	}
+}

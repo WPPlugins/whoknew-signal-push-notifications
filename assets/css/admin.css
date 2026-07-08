@@ -1,0 +1,512 @@
+/**
+ * WhoKnew Signal(TM) - Admin styles
+ * Design system matches WhoKnew Shield for suite consistency.
+ */
+
+@keyframes wkspnFadeUp {
+	from { opacity: 0; transform: translateY(16px) scale(.97); }
+	to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ========================================
+	Base Container
+	======================================== */
+.wkspn-align-left {
+	text-align: left !important;
+	margin-left: 0 !important;
+	margin-right: auto !important;
+	width: 100% !important;
+	max-width: 100% !important;
+	display: block !important;
+}
+
+.wkspn-settings {
+	max-width: 1200px;
+	margin: 20px 0;
+	background: transparent;
+	padding: 35px;
+	border-radius: 0;
+	box-shadow: none;
+	border: none;
+	box-sizing: border-box;
+}
+
+#wpbody-content .settings_page_whoknew-signal .wrap,
+#wpbody-content .whoknew_page_whoknew-signal .wrap {
+	text-align: left !important;
+	display: block !important;
+	margin-left: 0 !important;
+	margin-right: auto !important;
+	width: auto !important;
+}
+
+/* ========================================
+	Modern Tab Navigation
+	======================================== */
+.nav-tab-wrapper {
+	border-bottom: 2px solid #e5e7eb !important;
+	margin-bottom: 30px !important;
+	padding: 0 !important;
+	display: flex !important;
+	flex-wrap: wrap !important;
+	gap: 4px !important;
+	background: transparent !important;
+}
+
+.nav-tab {
+	padding: 8px 12px !important;
+	color: #6b7280 !important;
+	font-weight: 600 !important;
+	font-size: 12px !important;
+	border: none !important;
+	border-bottom: 3px solid transparent !important;
+	background: transparent !important;
+	text-decoration: none !important;
+	transition: all 0.3s ease !important;
+	margin: 0 !important;
+	position: relative !important;
+}
+
+.nav-tab:hover {
+	color: #1e3a8a !important;
+	background: rgba(59, 130, 246, 0.05) !important;
+	border-radius: 8px 8px 0 0 !important;
+}
+
+.nav-tab-active {
+	color: #1e3a8a !important;
+	background: linear-gradient(to bottom, rgba(59, 130, 246, 0.1) 0%, transparent 100%) !important;
+	border-bottom: 3px solid #3b82f6 !important;
+	border-radius: 8px 8px 0 0 !important;
+	font-weight: 700 !important;
+}
+
+/* Go Pro tab — double-class specificity beats WP core's own .nav-tab rules */
+.nav-tab.nav-tab-get-pro,
+a.nav-tab.nav-tab-get-pro {
+	background: linear-gradient(135deg, #fefce8 0%, #fef3c7 100%) !important;
+	color: #92400e !important;
+	border-left: 4px solid #fbbf24 !important;
+	border-bottom: 3px solid #fbbf24 !important;
+	border-radius: 8px !important;
+	font-weight: 700 !important;
+}
+
+.nav-tab.nav-tab-get-pro:hover,
+a.nav-tab.nav-tab-get-pro:hover {
+	background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%) !important;
+	color: #78350f !important;
+	transform: translateY(-2px);
+	box-shadow: 0 4px 12px rgba(245, 158, 11, 0.25);
+}
+
+/* PRO status badge (header) */
+.wkspn-pro-status-badge {
+	display: inline-block;
+	font-size: 11px;
+	font-weight: 700;
+	color: #fff;
+	padding: 3px 10px;
+	border-radius: 20px;
+	vertical-align: middle;
+	margin-left: 8px;
+	letter-spacing: 0.5px;
+}
+
+.wkspn-pro-status-badge--active {
+	background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+}
+
+.wkspn-pro-status-badge--inactive {
+	background: linear-gradient(135deg, #6b7280 0%, #4b5563 100%);
+}
+
+/* ========================================
+	Headings
+	======================================== */
+.wkspn-settings h1 {
+	font-size: 32px !important;
+	font-weight: 800 !important;
+	color: #1e3a8a !important;
+	margin: 0 0 25px 0 !important;
+	border-bottom: 2px solid #e5e7eb !important;
+	padding-bottom: 15px !important;
+	letter-spacing: -0.5px;
+}
+
+/* ========================================
+	Animated gradient footer text
+	======================================== */
+@keyframes wkspn-gradient-flow {
+	0%   { background-position: 0% 50%; }
+	50%  { background-position: 100% 50%; }
+	100% { background-position: 0% 50%; }
+}
+
+.whoknew-footer-text,
+.wkspn-settings .whoknew-footer-text {
+	background: linear-gradient(90deg, #10b981 0%, #059669 25%, #10b981 50%, #059669 75%, #10b981 100%);
+	background-size: 200% auto;
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: transparent;
+	background-clip: text;
+	font-weight: 500;
+	animation: wkspn-gradient-flow 3s ease infinite;
+}
+
+/* Save message */
+#wkspn_save_message {
+	font-size: 14px;
+	font-weight: 500;
+}
+#wkspn_save_message.wkspn-success {
+	color: #059669;
+}
+#wkspn_save_message.wkspn-error {
+	color: #dc2626;
+}
+
+/* ========================================
+	Inputs
+	======================================== */
+.wkspn-settings input[type="text"]:focus,
+.wkspn-settings input[type="url"]:focus,
+.wkspn-settings input[type="number"]:focus,
+.wkspn-settings textarea:focus {
+	border-color: #3b82f6 !important;
+	outline: none;
+	box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+/* ========================================
+	Responsive
+	======================================== */
+@media screen and (max-width: 782px) {
+	.wkspn-settings {
+		padding: 20px 16px;
+	}
+	.nav-tab {
+		padding: 10px 14px !important;
+		font-size: 13px !important;
+	}
+}
+
+/* ========================================
+	Send progress UI
+	======================================== */
+.wkspn-progress__track {
+	background: #e5e7eb;
+	border-radius: 999px;
+	height: 8px;
+	overflow: hidden;
+}
+
+.wkspn-progress__fill {
+	background: linear-gradient(to right, #3b82f6, #10b981);
+	height: 100%;
+	border-radius: 999px;
+	transition: width 0.4s ease;
+}
+
+.wkspn-progress--shimmer .wkspn-progress__fill {
+	background: linear-gradient(90deg, #3b82f6 0%, #10b981 50%, #3b82f6 100%);
+	background-size: 200% 100%;
+	animation: wkspnProgressShimmer 2s linear infinite;
+}
+
+@keyframes wkspnProgressShimmer {
+	0% { background-position: 200% 0; }
+	100% { background-position: -200% 0; }
+}
+
+.wkspn-send-dock {
+	position: fixed;
+	left: 160px;
+	right: 0;
+	bottom: 0;
+	z-index: 99990;
+	background: #fff;
+	border-top: 1px solid #e5e7eb;
+	box-shadow: 0 -8px 32px rgba(15, 23, 42, 0.12);
+	padding: 14px 24px 18px;
+}
+
+.wkspn-send-dock--hidden {
+	display: none;
+}
+
+.wkspn-send-dock--collapsed .wkspn-send-dock__list {
+	display: none;
+}
+
+.wkspn-send-dock__header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	margin-bottom: 10px;
+}
+
+.wkspn-send-dock__title-wrap {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.wkspn-send-dock__pulse,
+.wkspn-ab-pulse {
+	width: 10px;
+	height: 10px;
+	border-radius: 50%;
+	background: #10b981;
+	box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.6);
+	animation: wkspnPulse 1.8s infinite;
+	display: inline-block;
+}
+
+@keyframes wkspnPulse {
+	0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.6); }
+	70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+	100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+.wkspn-send-dock__title {
+	color: #1e3a8a;
+	font-size: 14px;
+}
+
+.wkspn-send-dock__actions {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.wkspn-send-dock__link {
+	font-size: 13px;
+	font-weight: 600;
+	color: #2563eb;
+	text-decoration: none;
+}
+
+.wkspn-send-dock__toggle {
+	background: #f8fafc;
+	border: 1px solid #e5e7eb;
+	border-radius: 8px;
+	width: 32px;
+	height: 32px;
+	cursor: pointer;
+}
+
+.wkspn-send-dock__list {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+	gap: 12px;
+	max-height: 220px;
+	overflow: auto;
+}
+
+.wkspn-send-card {
+	background: #f8fafc;
+	border: 1px solid #e5e7eb;
+	border-radius: 12px;
+	padding: 12px 14px;
+}
+
+.wkspn-send-card__top {
+	display: flex;
+	justify-content: space-between;
+	gap: 8px;
+	margin-bottom: 8px;
+}
+
+.wkspn-send-card__title {
+	color: #1e3a8a;
+	font-size: 13px;
+}
+
+.wkspn-send-card__channel {
+	display: inline-block;
+	background: #dbeafe;
+	border-radius: 4px;
+	color: #1d4ed8;
+	font-size: 10px;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	line-height: 1.4;
+	margin-right: 4px;
+	padding: 1px 5px;
+	text-transform: uppercase;
+	vertical-align: middle;
+}
+
+.wkspn-send-card__pct {
+	color: #059669;
+	font-size: 12px;
+	font-weight: 700;
+}
+
+.wkspn-send-card__meta {
+	font-size: 12px;
+	color: #6b7280;
+	margin-top: 6px;
+}
+
+.wkspn-send-card__failed {
+	font-size: 11px;
+	color: #d97706;
+	margin-top: 4px;
+	font-weight: 600;
+}
+
+.wkspn-dashboard-progress {
+	margin-top: 12px;
+	padding: 12px 14px;
+	background: #f8fafc;
+	border: 1px solid #e5e7eb;
+	border-radius: 10px;
+}
+
+#wpadminbar .wkspn-ab-sending > .ab-item {
+	font-weight: 600;
+}
+
+@media screen and (max-width: 960px) {
+	.wkspn-send-dock {
+		left: 0;
+	}
+}
+
+@media screen and (max-width: 782px) {
+	.wkspn-send-dock {
+		left: 0;
+		padding: 12px 14px 16px;
+	}
+}
+
+#wkspn-install-shortcode-info:hover,
+#wkspn-install-shortcode-info:focus {
+	color: #2563eb;
+	outline: none;
+}
+
+#wkspn-install-shortcode-info:focus-visible {
+	outline: 2px solid #2563eb;
+	outline-offset: 2px;
+	border-radius: 50%;
+}
+
+/* Large-send / sync-send admin notices */
+.wkspn-large-send-notice {
+	background: #fffbeb;
+	border: 1px solid #fcd34d;
+	border-radius: 10px;
+	padding: 14px 16px;
+	margin-bottom: 14px;
+	font-size: 13px;
+	line-height: 1.65;
+	color: #78350f;
+}
+
+.wkspn-large-send-notice__title {
+	margin: 0 0 8px;
+	font-size: 14px;
+	font-weight: 700;
+	color: #92400e;
+}
+
+.wkspn-large-send-notice__body {
+	margin: 0 0 8px;
+}
+
+.wkspn-large-send-notice__list {
+	margin: 0 0 10px 18px;
+	padding: 0;
+}
+
+.wkspn-large-send-notice__link {
+	font-size: 13px;
+	font-weight: 700;
+	color: #b45309;
+}
+
+.wkspn-sync-send-warn {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	margin: 0 0 14px;
+	padding: 12px 14px;
+	background: #fff7ed;
+	border: 1px solid #fdba74;
+	border-radius: 8px;
+	font-size: 13px;
+	line-height: 1.5;
+}
+
+.wkspn-sync-send-warn__icon {
+	flex-shrink: 0;
+	font-size: 18px;
+	line-height: 1.3;
+	color: #c2410c;
+}
+
+.wkspn-sync-send-warn__body strong {
+	display: block;
+	color: #9a3412;
+	font-size: 13px;
+	font-weight: 700;
+	margin-bottom: 4px;
+}
+
+.wkspn-sync-send-warn__pro {
+	display: block;
+	color: #7c3aed;
+	font-size: 12px;
+}
+
+.wkspn-sync-send-warn__pro a {
+	color: #7c3aed;
+	font-weight: 700;
+	text-decoration: underline;
+}
+
+.wkspn-sync-elapsed {
+	font-size: 12px;
+	color: #6b7280;
+	margin-top: 6px;
+}
+
+/* Campaign source type pills (Dashboard, Campaigns, Pro Analytics) */
+.wkspn-src-badge {
+	display: inline-block;
+	font-size: 10px;
+	font-weight: 700;
+	padding: 2px 8px;
+	border-radius: 10px;
+	vertical-align: middle;
+	white-space: nowrap;
+	letter-spacing: 0.02em;
+}
+
+.wkspn-src-badge-auto {
+	background: #ccfbf1;
+	color: #0f766e;
+	border: 1px solid #99f6e4;
+}
+
+.wkspn-src-badge-manual {
+	background: #eff6ff;
+	color: #1d4ed8;
+	border: 1px solid #bfdbfe;
+}
+
+.wkspn-src-badge-scheduled {
+	background: #f5f3ff;
+	color: #6d28d9;
+	border: 1px solid #ddd6fe;
+}
+
+.wkspn-src-badge-ab {
+	background: #fef3c7;
+	color: #92400e;
+	border: 1px solid #fde68a;
+}

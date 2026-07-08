@@ -1,0 +1,25 @@
+/**
+ * WhoKnew Signal™ — Admin notice styles
+ */
+
+.wkspn-notice-info    .notice-dismiss:before { color: #1e3a8a; font-size: 20px; }
+.wkspn-notice-warning .notice-dismiss:before { color: #ca8a04; font-size: 20px; }
+.wkspn-notice-error   .notice-dismiss:before { color: #dc2626; font-size: 20px; }
+.wkspn-notice-success .notice-dismiss:before { color: #16a34a; font-size: 20px; }
+
+.wkspn-notice-info    .notice-dismiss:hover:before { color: #3b82f6; }
+.wkspn-notice-warning .notice-dismiss:hover:before { color: #f59e0b; }
+.wkspn-notice-error   .notice-dismiss:hover:before { color: #b91c1c; }
+.wkspn-notice-success .notice-dismiss:hover:before { color: #15803d; }
+
+.wkspn-notice-info    a { color: #1e3a8a; text-decoration: none; transition: color 0.2s ease; }
+.wkspn-notice-info    a:hover { color: #3b82f6; }
+.wkspn-notice-warning a { color: #ca8a04; text-decoration: none; transition: color 0.2s ease; }
+.wkspn-notice-warning a:hover { color: #f59e0b; }
+.wkspn-notice-error   a { color: #dc2626; text-decoration: none; transition: color 0.2s ease; }
+.wkspn-notice-error   a:hover { color: #b91c1c; }
+.wkspn-notice-success a { color: #16a34a; text-decoration: none; transition: color 0.2s ease; }
+.wkspn-notice-success a:hover { color: #15803d; }
+
+.wkspn-review-stars            { color: #fbbf24; text-decoration: none; }
+.wkspn-review-stars .dashicons { font-size: 16px; width: 16px; height: 16px; }
