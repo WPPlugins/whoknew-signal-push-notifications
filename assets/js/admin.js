@@ -883,8 +883,9 @@
 								var $img  = $( '#' + previewId );
 								var $wrap = $( '#' + previewId + '-wrap' );
 								$img.attr( 'src', attachment.url );
-							if ( $wrap.length ) {
-								$wrap.show();
+								if ( $wrap.length ) {
+									$wrap.show();
+								}
 							}
 						}
 					);

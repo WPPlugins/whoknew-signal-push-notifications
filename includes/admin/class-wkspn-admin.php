@@ -538,7 +538,7 @@ class WKSPN_Admin {
 
 		$redirect = add_query_arg(
 			array(
-				'page'    => 'whoknew-signal-push-notifications',
+				'page'    => 'whoknew-signal',
 				'tab'     => 'subscribers',
 				'deleted' => $deleted,
 			),
@@ -565,7 +565,7 @@ class WKSPN_Admin {
 
 		$redirect_url = add_query_arg(
 			array(
-				'page'    => 'whoknew-signal-push-notifications',
+				'page'    => 'whoknew-signal',
 				'tab'     => 'campaigns',
 				'deleted' => $deleted,
 			),

@@ -4,7 +4,7 @@ Tags: push notifications, web push, self-hosted, PWA, progressive web app
 Requires at least: 5.8
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 2.0.0
+Stable tag: 2.0.1
 License: GPL-3.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -291,6 +291,10 @@ WhoKnew Signal is built for privacy-conscious sites: subscriber data stays on yo
 
 == Changelog ==
 
+= 2.0.1 =
+* Fixed a JavaScript syntax error (missing closing brace) in the admin media picker that could break Settings/Web App page scripts, including saving settings.
+* Fixed an incorrect admin page slug used when redirecting after deleting subscribers/campaigns and in Subscribers tab pagination/filter links, which could show "Sorry, you are not allowed to access this page."
+
 = 2.0.0 =
 * Initial public release.
 * WordPress.org compliance: Pro feature backend moved to Pro plugin; upsell UI only in free.
@@ -358,6 +362,9 @@ WhoKnew Signal is published by WhoKnew. Use of WhoKnew websites, Pro licenses, s
 Purchasing or activating WhoKnew Signal Pro requires agreement to these terms. The free plugin does not send subscriber push data to WhoKnew; see the sections above for what is stored on your server and what site owners should disclose to their visitors.
 
 == Upgrade Notice ==
+
+= 2.0.1 =
+Bug fix release: fixes a JS error breaking Settings/Web App saving, and a wrong redirect slug causing an access-denied error after deleting subscribers/campaigns.
 
 = 2.0.0 =
 Public release.

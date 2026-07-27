@@ -57,7 +57,7 @@ function wkspn_render_tab_subscribers() {
 	// URL helper — preserves all current filter params in pagination links.
 	$base_url = admin_url( 'admin.php' );
 	$url_args = array(
-		'page'         => 'whoknew-signal-push-notifications',
+		'page'         => 'whoknew-signal',
 		'tab'          => 'subscribers',
 		'sub_status'   => $sub_status,
 		'sub_browser'  => $sub_browser,

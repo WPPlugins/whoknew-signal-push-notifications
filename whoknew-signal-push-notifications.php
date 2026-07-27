@@ -2,7 +2,7 @@
 /**
  * Plugin Name: WhoKnew Signal - Self-Hosted Web Push Notifications & PWA
  * Description: Unlimited subscribers included free. Self-hosted web push and PWA for WordPress (iOS, Android, Chrome, Safari). No SaaS, no Firebase account, no subscriber cap. Pro adds install buttons, background sends, rich images, WooCommerce, and analytics.
- * Version: 2.0.0
+ * Version: 2.0.1
  * Author: WhoKnew
  * Author URI: https://whoknew.io
  * License: GPL-3.0-or-later
@@ -29,7 +29,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'WKSPN_VERSION', '2.0.0' );
+define( 'WKSPN_VERSION', '2.0.1' );
 define( 'WKSPN_PLUGIN_FILE', __FILE__ );
 define( 'WKSPN_PATH', plugin_dir_path( __FILE__ ) );
 define( 'WKSPN_URL', plugin_dir_url( __FILE__ ) );
