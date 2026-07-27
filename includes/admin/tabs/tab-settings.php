@@ -511,17 +511,17 @@ function wkspn_render_tab_settings() {
 				</div>
 
 				<div>
-					<p style="font-size:14px;font-weight:600;color:#374151;margin:0 0 8px;">
-						<?php esc_html_e( 'Auto-send applies to:', 'whoknew-signal-push-notifications' ); ?>
-					</p>
-					<p style="font-size:14px;color:#374151;margin:0 0 8px;">
-						<?php esc_html_e( 'Blog posts (the built-in post type).', 'whoknew-signal-push-notifications' ); ?>
-					</p>
-					<p style="font-size:12px;color:#6b7280;margin:0;">
-						<?php esc_html_e( 'WhoKnew Signal Pro can auto-send when you publish pages, products, and other public post types.', 'whoknew-signal-push-notifications' ); ?>
-						<a href="<?php echo esc_url( admin_url( 'admin.php?page=whoknew-signal&tab=get-pro' ) ); ?>"><?php esc_html_e( 'See Pro features', 'whoknew-signal-push-notifications' ); ?></a>
-					</p>
-					<?php do_action( 'wkspn_auto_publish_post_types_settings', $settings ); ?>
+					<?php if ( $is_pro ) : ?>
+						<?php do_action( 'wkspn_auto_publish_post_types_settings', $settings ); ?>
+					<?php else : ?>
+						<p style="font-size:14px;color:#374151;margin:0 0 8px;">
+							<?php esc_html_e( 'Blog posts (the built-in post type).', 'whoknew-signal-push-notifications' ); ?>
+						</p>
+						<p style="font-size:12px;color:#6b7280;margin:0;">
+							<?php esc_html_e( 'WhoKnew Signal Pro can auto-send when you publish pages, products, and other public post types.', 'whoknew-signal-push-notifications' ); ?>
+							<a href="<?php echo esc_url( admin_url( 'admin.php?page=whoknew-signal&tab=get-pro' ) ); ?>"><?php esc_html_e( 'See Pro features', 'whoknew-signal-push-notifications' ); ?></a>
+						</p>
+					<?php endif; ?>
 					<?php do_action( 'wkspn_auto_publish_send_notice', $active_subs ); ?>
 				</div>
 			</div>

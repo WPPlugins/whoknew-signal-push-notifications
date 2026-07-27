@@ -91,6 +91,17 @@ class WKSPN_Campaign {
 			return;
 		}
 
+		/**
+		 * Filter whether auto-send-on-publish applies to the built-in "post" type.
+		 * Free always sends for posts; Pro users can uncheck "Posts" in the
+		 * post-type list to auto-send only for other configured post types.
+		 *
+		 * @param bool $enabled Whether to auto-send for blog posts. Default true.
+		 */
+		if ( ! apply_filters( 'wkspn_notify_on_publish_posts', true ) ) {
+			return;
+		}
+
 		self::send_publish_push_for_post( $post );
 	}
 

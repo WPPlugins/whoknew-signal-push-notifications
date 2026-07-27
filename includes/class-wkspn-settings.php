@@ -268,6 +268,35 @@ class WKSPN_Settings {
 			}
 		}
 
+		// Pro-only fields: pass through untouched so wkspn_sanitize_settings
+		// filter callbacks (WKSPN_Pro_Install::sanitize_settings_extras) can
+		// read the submitted values. Free plugin does not use these itself.
+		if ( isset( $input['notify_post_types'] ) && is_array( $input['notify_post_types'] ) ) {
+			$clean['notify_post_types'] = array_values(
+				array_filter( array_map( 'sanitize_key', wp_unslash( $input['notify_post_types'] ) ) )
+			);
+		}
+		if ( array_key_exists( 'notify_posts_enabled', $input ) ) {
+			$clean['notify_posts_enabled'] = ! empty( $input['notify_posts_enabled'] ) ? 1 : 0;
+		}
+
+		$image_url_fields = array(
+			'notification_default_image',
+			'welcome_image_url',
+		);
+		foreach ( $image_url_fields as $field ) {
+			if ( array_key_exists( $field, $input ) ) {
+				$clean[ $field ] = esc_url_raw( wp_unslash( $input[ $field ] ) );
+			}
+		}
+		if ( isset( $input['notification_image_by_type'] ) && is_array( $input['notification_image_by_type'] ) ) {
+			$by_type = array();
+			foreach ( $input['notification_image_by_type'] as $post_type => $url ) {
+				$by_type[ sanitize_key( $post_type ) ] = esc_url_raw( wp_unslash( $url ) );
+			}
+			$clean['notification_image_by_type'] = $by_type;
+		}
+
 		return $clean;
 	}
 

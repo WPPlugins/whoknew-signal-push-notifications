@@ -4,7 +4,7 @@ Tags: push notifications, web push, self-hosted, PWA, progressive web app
 Requires at least: 5.8
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 2.0.1
+Stable tag: 2.0.2
 License: GPL-3.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -290,6 +290,10 @@ WhoKnew Signal is built for privacy-conscious sites: subscriber data stays on yo
 20. **Quick Send** -- Send a push notification from anywhere in wp-admin via the admin bar
 
 == Changelog ==
+
+= 2.0.2 =
+* Fixed settings sanitization so Pro-only auto-send and notification image options save correctly.
+* Added a filter hook so Pro can control whether auto-send-on-publish applies to Blog posts.
 
 = 2.0.1 =
 * Fixed a JavaScript syntax error (missing closing brace) in the admin media picker that could break Settings/Web App page scripts, including saving settings.
