@@ -21,9 +21,30 @@ class WKSPN_Campaign {
 	const TABLE = 'wkspn_campaigns';
 
 	/**
-	 * Constructor -- registers hooks.
+	 * Whether this class's hooks have already been registered for the current
+	 * request. send_to_all() and send_publish_push_for_post() are effectively
+	 * stateless and get called via throwaway `new self()`/`new WKSPN_Campaign()`
+	 * instances from several places (publish trigger, scheduled campaigns, A/B
+	 * testing, Woo triggers). Without this guard, every extra instantiation
+	 * re-registers transition_post_status (and the other hooks below), and a
+	 * publish-triggered send -- which itself runs from inside the
+	 * transition_post_status callback -- ends up re-adding another copy of
+	 * that very listener while WordPress is still dispatching it, causing the
+	 * same auto-publish push to fire twice.
+	 *
+	 * @var bool
+	 */
+	private static $hooked = false;
+
+	/**
+	 * Constructor -- registers hooks (once per request).
 	 */
 	public function __construct() {
+		if ( self::$hooked ) {
+			return;
+		}
+		self::$hooked = true;
+
 		add_action( 'transition_post_status', array( $this, 'on_post_publish' ), 10, 3 );
 		add_action( 'wkspn_send_welcome', array( $this, 'send_welcome_to_endpoint' ) );
 		add_action( 'wp_ajax_wkspn_send_test', array( $this, 'ajax_send_test' ) );
