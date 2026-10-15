@@ -266,6 +266,17 @@ self.addEventListener('activate', function(event) {
 	);
 });
 
+// Number on the home screen icon, when a push carries data.app_badge.
+// Only where the browser supports it (iPhone home screen apps, installed
+// desktop apps); elsewhere this does nothing.
+function wkspnSetAppBadge(count) {
+	if (typeof count !== 'number' || !self.navigator || typeof self.navigator.setAppBadge !== 'function') {
+		return Promise.resolve();
+	}
+	var done = count > 0 ? self.navigator.setAppBadge(count) : self.navigator.clearAppBadge();
+	return Promise.resolve(done).catch(function() {});
+}
+
 // Push event -- display notification
 self.addEventListener('push', function(event) {
 	var data = {};
@@ -299,9 +310,12 @@ self.addEventListener('push', function(event) {
 	if ( campaignId ) { options.tag = 'wkspn-' + campaignId; }
 
 	event.waitUntil(
-		wkspnCacheClickUrl(campaignId, clickUrl).then(function() {
-			return self.registration.showNotification(title, options);
-		})
+		Promise.all([
+			wkspnCacheClickUrl(campaignId, clickUrl).then(function() {
+				return self.registration.showNotification(title, options);
+			}),
+			wkspnSetAppBadge(extraData.app_badge),
+		])
 	);
 });
 

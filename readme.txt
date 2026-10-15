@@ -4,7 +4,7 @@ Tags: push notifications, web push, self-hosted, PWA, progressive web app
 Requires at least: 5.8
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.0.4
+Stable tag: 2.0.5
 License: GPL-3.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -291,6 +291,9 @@ WhoKnew Signal is built for privacy-conscious sites: subscriber data stays on yo
 
 == Changelog ==
 
+= 2.0.5 =
+* A push can now set the number on the app's home screen icon (iPhone home screen apps and installed desktop apps) by including a whole number as `app_badge` in its `data`. Zero clears it. Pushes without it work as before.
+
 = 2.0.4 =
 * Confirmed compatibility with WordPress 7.1.
 
@@ -372,6 +375,9 @@ WhoKnew Signal is published by WhoKnew. Use of WhoKnew websites, Pro licenses, s
 Purchasing or activating WhoKnew Signal Pro requires agreement to these terms. The free plugin does not send subscriber push data to WhoKnew; see the sections above for what is stored on your server and what site owners should disclose to their visitors.
 
 == Upgrade Notice ==
+
+= 2.0.5 =
+Adds optional app icon badge numbers for pushes that include one.
 
 = 2.0.4 =
 Compatibility release: tested with WordPress 7.1.
