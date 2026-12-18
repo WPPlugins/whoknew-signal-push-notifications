@@ -81,6 +81,13 @@ class WKSPN_Service_Worker {
 
 		// Build the list of path prefixes that must never be cached.
 		$auto_excluded = array( '/wp-admin', '/wp-login.php' );
+		// WordPress installed in a subdirectory (e.g. /blog/wp-admin).
+		foreach ( array( admin_url(), wp_login_url() ) as $wp_url ) {
+			$wp_path = rtrim( (string) wp_parse_url( $wp_url, PHP_URL_PATH ), '/' );
+			if ( '' !== $wp_path && ! in_array( $wp_path, $auto_excluded, true ) ) {
+				$auto_excluded[] = $wp_path;
+			}
+		}
 		if ( function_exists( 'wc_get_page_id' ) ) {
 			foreach ( array( 'cart', 'checkout', 'myaccount' ) as $wc_page ) {
 				$wc_id = wc_get_page_id( $wc_page );
@@ -253,13 +260,13 @@ self.addEventListener('install', function(event) {
 	}
 });
 
-// Activate: claim all clients + purge stale cache buckets.
+// Activate: claim all clients + purge stale cache buckets (all of them when caching is off).
 self.addEventListener('activate', function(event) {
 	event.waitUntil(
 		caches.keys().then(function(keys) {
 			return Promise.all(
 				keys.filter(function(k) {
-					return k.indexOf('wkspn-cache-') === 0 && k !== WKSPN_CACHE_NAME;
+					return k.indexOf('wkspn-cache-') === 0 && (!WKSPN_CACHE_ENABLED || k !== WKSPN_CACHE_NAME);
 				}).map(function(k) { return caches.delete(k); })
 			);
 		}).then(function() { return clients.claim(); })

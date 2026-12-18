@@ -113,7 +113,7 @@ class WKSPN_Settings {
 		);
 		foreach ( $text_fields as $field ) {
 			$clean[ $field ] = isset( $input[ $field ] )
-				? sanitize_text_field( wp_unslash( $input[ $field ] ) )
+				? sanitize_text_field( $input[ $field ] )
 				: $defaults[ $field ];
 		}
 
@@ -126,7 +126,7 @@ class WKSPN_Settings {
 		);
 		foreach ( $url_text_fields as $field ) {
 			$clean[ $field ] = isset( $input[ $field ] )
-				? esc_url_raw( wp_unslash( $input[ $field ] ) )
+				? esc_url_raw( $input[ $field ] )
 				: ( $defaults[ $field ] ?? '' );
 		}
 
@@ -226,7 +226,7 @@ class WKSPN_Settings {
 		);
 		foreach ( $text_fields as $field ) {
 			if ( array_key_exists( $field, $input ) ) {
-				$clean[ $field ] = sanitize_text_field( wp_unslash( $input[ $field ] ) );
+				$clean[ $field ] = sanitize_text_field( $input[ $field ] );
 			}
 		}
 
@@ -239,21 +239,21 @@ class WKSPN_Settings {
 		);
 		foreach ( $url_fields as $field ) {
 			if ( array_key_exists( $field, $input ) ) {
-				$clean[ $field ] = esc_url_raw( wp_unslash( $input[ $field ] ) );
+				$clean[ $field ] = esc_url_raw( $input[ $field ] );
 			}
 		}
 
 		if ( array_key_exists( 'popup_color_mode', $input ) ) {
-			$clean['popup_color_mode'] = sanitize_key( wp_unslash( $input['popup_color_mode'] ) );
+			$clean['popup_color_mode'] = sanitize_key( $input['popup_color_mode'] );
 		}
 		if ( array_key_exists( 'popup_allow_btn_color', $input ) ) {
-			$clean['popup_allow_btn_color'] = sanitize_hex_color( wp_unslash( $input['popup_allow_btn_color'] ) ) ?? '';
+			$clean['popup_allow_btn_color'] = sanitize_hex_color( $input['popup_allow_btn_color'] ) ?? '';
 		}
 		if ( array_key_exists( 'popup_deny_btn_color', $input ) ) {
-			$clean['popup_deny_btn_color'] = sanitize_hex_color( wp_unslash( $input['popup_deny_btn_color'] ) ) ?? '';
+			$clean['popup_deny_btn_color'] = sanitize_hex_color( $input['popup_deny_btn_color'] ) ?? '';
 		}
 		if ( array_key_exists( 'popup_position', $input ) ) {
-			$clean['popup_position'] = sanitize_text_field( wp_unslash( $input['popup_position'] ) );
+			$clean['popup_position'] = sanitize_text_field( $input['popup_position'] );
 		}
 
 		$int_fields = array(
@@ -273,7 +273,7 @@ class WKSPN_Settings {
 		// read the submitted values. Free plugin does not use these itself.
 		if ( isset( $input['notify_post_types'] ) && is_array( $input['notify_post_types'] ) ) {
 			$clean['notify_post_types'] = array_values(
-				array_filter( array_map( 'sanitize_key', wp_unslash( $input['notify_post_types'] ) ) )
+				array_filter( array_map( 'sanitize_key', $input['notify_post_types'] ) )
 			);
 		}
 		if ( array_key_exists( 'notify_posts_enabled', $input ) ) {
@@ -286,15 +286,27 @@ class WKSPN_Settings {
 		);
 		foreach ( $image_url_fields as $field ) {
 			if ( array_key_exists( $field, $input ) ) {
-				$clean[ $field ] = esc_url_raw( wp_unslash( $input[ $field ] ) );
+				$clean[ $field ] = esc_url_raw( $input[ $field ] );
 			}
 		}
 		if ( isset( $input['notification_image_by_type'] ) && is_array( $input['notification_image_by_type'] ) ) {
 			$by_type = array();
 			foreach ( $input['notification_image_by_type'] as $post_type => $url ) {
-				$by_type[ sanitize_key( $post_type ) ] = esc_url_raw( wp_unslash( $url ) );
+				$by_type[ sanitize_key( $post_type ) ] = esc_url_raw( $url );
 			}
 			$clean['notification_image_by_type'] = $by_type;
+		}
+
+		// Fields not managed here get generic sanitization only; wkspn_sanitize_settings
+		// callbacks that own them are responsible for strict validation.
+		foreach ( $input as $key => $value ) {
+			$key = sanitize_key( $key );
+			if ( '' === $key || 'vapid_private_key_pem' === $key || array_key_exists( $key, $clean ) ) {
+				continue;
+			}
+			$clean[ $key ] = is_array( $value )
+				? map_deep( $value, 'sanitize_textarea_field' )
+				: sanitize_textarea_field( (string) $value );
 		}
 
 		return $clean;
@@ -333,14 +345,18 @@ class WKSPN_Settings {
 
 		// Each field inside $raw is individually sanitized by save(); the array is not sanitized here.
 		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.NonceVerification.Missing
-		$raw   = isset( $_POST['wkspn_settings'] ) ? wp_unslash( $_POST['wkspn_settings'] ) : array();
-		$input = is_array( $raw ) ? self::sanitize_settings_input( $raw ) : array();
+		$raw = isset( $_POST['wkspn_settings'] ) ? wp_unslash( $_POST['wkspn_settings'] ) : array();
 
-		if ( empty( $input ) ) {
+		if ( ! is_array( $raw ) || empty( $raw ) ) {
 			wp_send_json_error( __( 'Invalid data.', 'whoknew-signal-push-notifications' ) );
 		}
 
-		self::save( $input );
+		// VAPID keys are only written by key generation / backup import, never by the settings form.
+		unset( $raw['vapid_public_key'], $raw['vapid_private_key_pem'] );
+
+		// A form only posts its own fields (unchecked checkboxes are sent as 0 by the
+		// auto-saver), so keep stored values for fields that live on other screens.
+		self::save( array_merge( self::get(), $raw ) );
 		wp_send_json_success( array( 'message' => __( 'Settings saved.', 'whoknew-signal-push-notifications' ) ) );
 	}
 

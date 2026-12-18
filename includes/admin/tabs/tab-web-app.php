@@ -956,6 +956,7 @@ function wkspn_render_tab_web_app() {
 						<div style="display:flex;align-items:center;gap:8px;">
 							<input type="color" id="wkspn_offline_banner_bg_color" name="wkspn_pwa[offline_banner_bg_color]"
 								value="<?php echo esc_attr( $s['offline_banner_bg_color'] ?? '#1e293b' ); ?>"
+								oninput="this.nextElementSibling.value=this.value"
 								style="width:40px;height:36px;border:1px solid #d1d5db;border-radius:6px;padding:2px;cursor:pointer;">
 							<input type="text" aria-label="<?php esc_attr_e( 'Background hex', 'whoknew-signal-push-notifications' ); ?>"
 								value="<?php echo esc_attr( $s['offline_banner_bg_color'] ?? '#1e293b' ); ?>"
@@ -973,6 +974,7 @@ function wkspn_render_tab_web_app() {
 						<div style="display:flex;align-items:center;gap:8px;">
 							<input type="color" id="wkspn_offline_banner_text_color" name="wkspn_pwa[offline_banner_text_color]"
 								value="<?php echo esc_attr( $s['offline_banner_text_color'] ?? '#ffffff' ); ?>"
+								oninput="this.nextElementSibling.value=this.value"
 								style="width:40px;height:36px;border:1px solid #d1d5db;border-radius:6px;padding:2px;cursor:pointer;">
 							<input type="text" aria-label="<?php esc_attr_e( 'Text color hex', 'whoknew-signal-push-notifications' ); ?>"
 								value="<?php echo esc_attr( $s['offline_banner_text_color'] ?? '#ffffff' ); ?>"

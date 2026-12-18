@@ -304,7 +304,7 @@ function wkspn_render_tab_settings() {
 							<span style="font-size:12px;color:#9ca3af;"><?php echo esc_html( $field_info['hint'] ); ?></span>
 							<?php if ( $saved_color ) : ?>
 							<button type="button" style="font-size:12px;color:#6b7280;background:none;border:none;cursor:pointer;padding:0;" 
-								onclick="document.getElementById('wkspn_<?php echo esc_attr( $field_key ); ?>').value='';document.getElementById('wkspn_<?php echo esc_attr( $field_key ); ?>_picker').value='<?php echo esc_attr( $field_info['default'] ); ?>';">
+								onclick="document.getElementById('wkspn_<?php echo esc_attr( $field_key ); ?>').value='';document.getElementById('wkspn_<?php echo esc_attr( $field_key ); ?>_picker').value='<?php echo esc_attr( $field_info['default'] ); ?>';document.getElementById('wkspn_<?php echo esc_attr( $field_key ); ?>').dispatchEvent(new Event('change',{bubbles:true}));">
 								<?php esc_html_e( 'Reset', 'whoknew-signal-push-notifications' ); ?>
 							</button>
 							<?php endif; ?>
@@ -338,7 +338,7 @@ function wkspn_render_tab_settings() {
 		);
 		$is_bar    = ( 'bar' === $style_current );
 		?>
-		<div style="margin-bottom:24px;" id="wkspn-pos-picker-wrap"<?php echo $is_bar ? ' style="opacity:.45;pointer-events:none;"' : ''; ?>>
+		<div id="wkspn-pos-picker-wrap" style="margin-bottom:24px;<?php echo $is_bar ? 'opacity:.45;pointer-events:none;' : ''; ?>">
 			<label style="display:block;font-size:14px;font-weight:600;color:#374151;margin-bottom:12px;">
 				<?php esc_html_e( 'Popup Position', 'whoknew-signal-push-notifications' ); ?>
 			</label>

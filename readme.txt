@@ -4,7 +4,7 @@ Tags: push notifications, web push, self-hosted, PWA, progressive web app
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.0.6
+Stable tag: 2.0.7
 License: GPL-3.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -291,6 +291,15 @@ WhoKnew Signal is built for privacy-conscious sites: subscriber data stays on yo
 
 == Changelog ==
 
+= 2.0.7 =
+* Fixed settings saved by an add-on being reset when the Settings or Web App tab was saved.
+* Fixed switches turned off on one screen being switched back on, and settings from other screens being reset, when a tab was saved.
+* Fixed color picker and Media Library choices not saving on the Settings and Web App tabs.
+* Fixed backslashes being removed from saved text.
+* Fixed the VAPID keys being overwritable from the Settings form.
+* Offline caching: admin and login pages are no longer cached on sites installed in a subdirectory.
+* Offline caching: turning offline caching off now clears the pages already cached.
+
 = 2.0.6 =
 * Confirmed compatibility with WordPress 7.2.
 
@@ -378,6 +387,9 @@ WhoKnew Signal is published by WhoKnew. Use of WhoKnew websites, Pro licenses, s
 Purchasing or activating WhoKnew Signal Pro requires agreement to these terms. The free plugin does not send subscriber push data to WhoKnew; see the sections above for what is stored on your server and what site owners should disclose to their visitors.
 
 == Upgrade Notice ==
+
+= 2.0.7 =
+Fixes settings not saving or being reset when a tab is saved.
 
 = 2.0.6 =
 Compatibility release: tested with WordPress 7.2.

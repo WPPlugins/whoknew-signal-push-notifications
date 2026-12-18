@@ -109,6 +109,30 @@
 					$status.stop( true ).show().css( { color: '#9ca3af', 'font-weight': '600', 'font-size': '13px' } ).text( 'Saving\u2026' );
 
 					var data     = $form.serializeArray();
+					var sent     = {};
+					data.forEach(
+						function ( d ) {
+							sent[ d.name ] = true; }
+					);
+					// serializeArray() omits unchecked checkboxes; send them explicitly so the
+					// server can tell "turned off" apart from "not on this form".
+					$form.find( 'input[type="checkbox"][name]:not(:disabled)' ).each(
+						function () {
+							var name = this.name;
+							if ( '[]' === name.slice( -2 ) ) {
+								name = name.slice( 0, -2 );
+								if ( ! sent[ this.name ] && ! sent[ name ] ) {
+									data.push( { name: name, value: '' } );
+									sent[ name ] = true;
+								}
+								return;
+							}
+							if ( ! sent[ name ] ) {
+								data.push( { name: name, value: '0' } );
+								sent[ name ] = true;
+							}
+						}
+					);
 					var hasAct   = data.some(
 						function ( d ) {
 							return d.name === 'action'; }
@@ -164,11 +188,11 @@
 			);
 
 			// Near-immediate save for toggle/checkbox/select changes (complete values).
-			// input[type="hidden"] is included so JS code can call .trigger('change') to
-			// force a save after programmatically updating a hidden field (e.g. threshold pills).
+			// input[type="hidden"], text and url are included so JS code can call .trigger('change')
+			// to force a save after programmatically updating a field (e.g. threshold pills, media picker).
 			$form.on(
 				'change',
-				'input[type="checkbox"], input[type="radio"], input[type="hidden"], select',
+				'input[type="checkbox"], input[type="radio"], input[type="hidden"], input[type="text"], input[type="url"], input[type="color"], select',
 				function () {
 					clearTimeout( saveTimer );
 					saveTimer = setTimeout( doSave, 300 );

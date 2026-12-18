@@ -319,6 +319,13 @@ class WKSPN_PWA {
 		$raw_input = isset( $_POST['wkspn_pwa'] ) ? wp_unslash( $_POST['wkspn_pwa'] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
 		$input     = is_array( $raw_input ) ? $raw_input : array();
 
+		$pwa_defaults = self::get_defaults();
+		$saved        = (array) get_option( self::OPTION_NAME, array() );
+
+		// The form only posts fields it renders (unchecked checkboxes are sent as 0 by
+		// the auto-saver), so keep stored values for fields that are not on the page.
+		$input = array_merge( $saved, $input );
+
 		$valid_display = array( 'standalone', 'fullscreen', 'minimal-ui', 'browser' );
 		$valid_orient  = array( 'any', 'portrait', 'landscape' );
 
@@ -331,9 +338,6 @@ class WKSPN_PWA {
 		$display_raw     = isset( $input['display_mode'] ) ? $input['display_mode'] : '';
 		$orient_raw      = isset( $input['orientation'] ) ? $input['orientation'] : '';
 		$banner_pos_raw  = isset( $input['offline_banner_position'] ) ? $input['offline_banner_position'] : '';
-
-		$pwa_defaults = self::get_defaults();
-		$saved        = (array) get_option( self::OPTION_NAME, array() );
 
 		$clean = array(
 			'pwa_enabled'               => ! empty( $input['pwa_enabled'] ) ? 1 : 0,
@@ -429,7 +433,21 @@ class WKSPN_PWA {
 			'offline_banner_position'   => in_array( $banner_pos_raw, $valid_banner, true ) ? $banner_pos_raw : 'top',
 		);
 
-		return array_merge( $clean, self::sanitize_install_fields_from_input( array(), $input, self::get_defaults() ) );
+		$clean = array_merge( $clean, self::sanitize_install_fields_from_input( array(), $input, self::get_defaults() ) );
+
+		// Fields not managed here get generic sanitization only; wkspn_pwa_sanitize
+		// callbacks that own them are responsible for strict validation.
+		foreach ( $input as $key => $value ) {
+			$key = sanitize_key( $key );
+			if ( '' === $key || array_key_exists( $key, $clean ) ) {
+				continue;
+			}
+			$clean[ $key ] = is_array( $value )
+				? map_deep( $value, 'sanitize_textarea_field' )
+				: sanitize_textarea_field( (string) $value );
+		}
+
+		return $clean;
 	}
 
 	/**

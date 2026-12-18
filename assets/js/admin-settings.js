@@ -48,6 +48,7 @@
 				'input',
 				function () {
 					text.value = picker.value;
+					text.dispatchEvent( new Event( 'input', { bubbles: true } ) );
 				}
 			);
 			text.addEventListener(
